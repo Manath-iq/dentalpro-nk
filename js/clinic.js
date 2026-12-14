@@ -110,8 +110,7 @@
   ]
   ].map(([id,name,role,year,keys,focus,education]) => {
     const [first,,last] = name.split(' ');
-    const portrait = `<span class="monogram">${first[0]}${last[0]}</span>`;
-    return {id,name,role,year,keys:keys.split(' '),focus,education,portrait,short:first+' '+last};
+    return {id,name,role,year,keys:keys.split(' '),focus,education,short:first+' '+last};
   });
   const forService = key => team.filter(person => person.keys.includes(key));
   const refresh = () => {
@@ -131,11 +130,9 @@
   $('#team').innerHTML = team.map((d,i) => `
     <li class="doc" ${i >= 4 ? 'hidden' : ''}>
       <button data-profile="${d.id}">
-        <span class="doc__photo">${d.portrait}
-          ${d.year ? `<span class="pill doc__badge">Практика с ${d.year} года</span>` : ''}
-        </span>
-        <span class="doc-name">${d.short} ↗</span>
-        <span class="doc__role">${d.role}</span>
+        <span class="doc__photo"><img alt="" loading="lazy" src="img/team/${d.keys[0]}.webp"></span>
+        <span class="doc-name">${d.id === '1' ? 'Лечение зубов' : 'Протезирование и имплантация'}</span>
+        <span class="doc__role">Кто ведёт приём ↗</span>
       </button>
     </li>`).join('');
   $('#expand-team').onclick = e => {
@@ -152,10 +149,10 @@
     const key = selected || d.keys[0];
     const g = groups.find(item => item.key === key);
     openDetail(`<div class="profile">
-      <div class="doc__photo">${d.portrait}</div>
+
       <div><p>${d.role}</p><h2 id="detail-title">${d.name}</h2>
       ${d.year ? `<b>Практика с ${d.year} года</b>` : ''}
-      <p>${d.focus}</p>
+      <p>${d.focus}</p>${id === '2' ? '<p><a class="inline-link" href="https://prodoctorov.ru/nizhnekamsk/vrach/926178-vafin/" target="_blank" rel="noopener">Профиль на ПроДокторов ↗</a></p>' : ''}
       ${d.education ? `<b>Образование</b><p>${d.education}</p>` : ''}
       <p>${g.rows.map(row => row[0]).join(" · ")}</p>
       <a class="btn btn--lime" href="#booking" data-book="${key}" data-doctor="${id}">Записаться к врачу ↗</a></div>
@@ -168,7 +165,7 @@
     const d = forService(key)[0];
     document.querySelectorAll('#options button').forEach(b => b.setAttribute('aria-pressed', b.dataset.find === key));
     $('#match').innerHTML = d ? `
-      <button data-profile="${d.id}" data-key="${key}">${d.portrait}<span>${d.short} ↗<small>${d.role}</small></span></button>
+      <button data-profile="${d.id}" data-key="${key}"><span>${d.short} ↗<small>${d.role}</small></span></button>
       <h3>${g.category}</h3>
       <p>${g.rows.map(row => row[0]).join(" · ")}</p>
       <a class="btn btn--lime" href="#booking" data-book="${key}" data-doctor="${d.id}">Записаться ↗</a>` :

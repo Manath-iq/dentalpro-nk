@@ -129,8 +129,6 @@ html.offline .map iframe,html.offline #show-map {display:none}
   .hero__copy .eyebrow {font-size:10px}
 }
 
-.nav__brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;letter-spacing:-.05em;font-size:clamp(18px,2vw,26px)}
-.nav__brand b{font-weight:800}
 .grad--soft{background-image:linear-gradient(100deg,#fff,var(--lime))}
 .hero__stats{gap:clamp(18px,3vw,44px)}
 .hero__media img{height:auto;max-height:690px}
@@ -146,7 +144,7 @@ html.offline .map iframe,html.offline #show-map {display:none}
 .routes a:hover{background:#327965}
 #call{white-space:normal;text-align:center;padding-inline:12px}
 #call-note{font-size:15px;line-height:1.5}
-@media(max-width:600px){.hero__title{font-size:clamp(29px,9vw,45px)}.nav__brand img{width:26px;height:26px}.svc__name{font-size:22px}}
+@media(max-width:600px){.hero__title{font-size:clamp(29px,9vw,45px)}.svc__name{font-size:22px}}
 @media(min-width:1001px){#team{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:820px) and (max-width:1100px){
   .hero__slab{grid-template-columns:1.2fr 1fr;padding:32px 32px 0}
@@ -176,3 +174,12 @@ html.offline .map iframe,html.offline #show-map {display:none}
 #team{max-width:950px;margin-inline:auto}
 #team .doc__photo{aspect-ratio:1.04}
 .doc button{text-align:left}
+
+.nav__brand {flex:none;white-space:nowrap}
+.nav__brand {gap:8px;color:#074d3c;text-transform:uppercase}
+.nav__brand span {font:normal 23px/1 Georgia, "Times New Roman", serif;letter-spacing:-.025em}
+.nav__brand small {display:block;margin:4px 0 0 5px;text-align:center;font:700 10px/1 Manrope,sans-serif;letter-spacing:.44em}
+@media(max-width:600px){
+  .nav__brand img {width:31px;height:auto}
+  .nav__brand span {font-size:21px}
+}
